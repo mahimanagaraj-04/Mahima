@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Employer Dashboard{% endblock %}
+{% block content %}
+<div class="dash-header">
+  <h1>My Job Postings</h1>
+  <a href="{{ url_for('post_job') }}" class="btn btn-primary">+ Post a New Job</a>
+</div>
+
+<table class="data-table">
+  <thead><tr><th>Title</th><th>Location</th><th>Pay</th><th>Status</th><th>Applicants</th><th>Posted</th><th></th></tr></thead>
+  <tbody>
+    {% for job in jobs %}
+    <tr>
+      <td>{{ job['title'] }}</td>
+      <td>{{ job['location'] }}</td>
+      <td>₹{{ job['pay_rate']|int }} {{ job['pay_type'].replace('_',' ') }}</td>
+      <td><span class="status-pill status-{{ job['status'] }}">{{ job['status'] }}</span></td>
+      <td id="applicant-count-{{ job['id'] }}">{{ job['applicant_count'] }}</td>
+      <td>{{ job['created_at'] }}</td>
+      <td>
+        <a class="btn btn-outline btn-sm" href="{{ url_for('job_applicants', job_id=job['id']) }}">View Matches</a>
+        {% if job['status'] == 'open' %}
+        <form method="POST" action="{{ url_for('close_job', job_id=job['id']) }}" style="display:inline;">
+          <button type="submit" class="btn btn-sm btn-danger-outline" onclick="return confirm('Close this job?')">Close</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7">You haven't posted any jobs yet. <a href="{{ url_for('post_job') }}">Post your first job</a>.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

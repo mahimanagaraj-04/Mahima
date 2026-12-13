@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+<div class="form-card">
+  <div class="form-logo"><img src="{{ url_for('static', filename='img/logo.svg') }}" alt="SkillMatch"></div>
+  <h1>Create your account</h1>
+  <form method="POST" id="registerForm">
+    <div class="role-toggle">
+      <label class="role-option">
+        <input type="radio" name="role" value="worker" {% if form.get('role','worker') == 'worker' %}checked{% endif %} onchange="toggleSkillsBlock()">
+        <span>I'm a Worker looking for jobs</span>
+      </label>
+      <label class="role-option">
+        <input type="radio" name="role" value="employer" {% if form.get('role') == 'employer' %}checked{% endif %} onchange="toggleSkillsBlock()">
+        <span>I'm an Employer hiring workers</span>
+      </label>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-field">
+        <label>Full Name *</label>
+        <input type="text" name="full_name" value="{{ form.get('full_name','') }}" required>
+      </div>
+      <div class="form-field">
+        <label>Username *</label>
+        <input type="text" name="username" value="{{ form.get('username','') }}" required>
+      </div>
+      <div class="form-field">
+        <label>Password *</label>
+        <input type="password" name="password" required>
+      </div>
+      <div class="form-field">
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ form.get('phone','') }}">
+      </div>
+      <div class="form-field">
+        <label>Location (area / city) *</label>
+        <input type="text" name="location" value="{{ form.get('location','') }}" required placeholder="e.g. Anna Nagar, Chennai">
+      </div>
+      <div class="form-field form-field-wide">
+        <label>Short Bio</label>
+        <textarea name="bio" rows="2">{{ form.get('bio','') }}</textarea>
+      </div>
+    </div>
+
+    <div id="skillsBlock" class="skills-block">
+      <label>Your Skills (select and add years of experience)</label>
+      <div class="skills-grid">
+        {% for skill in all_skills %}
+        <div class="skill-pick">
+          <label class="skill-checkbox">
+            <input type="checkbox" name="skills" value="{{ skill['id'] }}" onchange="toggleExpInput({{ skill['id'] }})">
+            {{ skill['name'] }}
+          </label>
+          <input type="number" min="0" max="50" placeholder="yrs" class="exp-input" id="exp_{{ skill['id'] }}"
+                 name="exp_{{ skill['id'] }}" style="display:none;">
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+  </form>
+  <p class="form-footer">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function toggleExpInput(id){
+  const input = document.getElementById('exp_' + id);
+  input.style.display = input.style.display === 'none' ? 'inline-block' : 'none';
+  if (input.style.display === 'none') input.value = '';
+}
+function toggleSkillsBlock(){
+  const role = document.querySelector('input[name="role"]:checked').value;
+  document.getElementById('skillsBlock').style.display = role === 'worker' ? 'block' : 'none';
+}
+document.addEventListener('DOMContentLoaded', toggleSkillsBlock);
+</script>
+{% endblock %}

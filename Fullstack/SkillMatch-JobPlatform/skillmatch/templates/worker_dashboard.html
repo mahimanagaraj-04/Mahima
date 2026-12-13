@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Worker Dashboard{% endblock %}
+{% block content %}
+<h1>Jobs matched for you</h1>
+<p class="subtle">Ranked by skill overlap with your profile and location match. <a href="{{ url_for('worker_profile') }}">Update your skills</a> to improve matches.</p>
+
+<div class="match-list">
+  {% for m in matches %}
+  <div class="match-card">
+    <div class="match-score-badge score-{{ 'high' if m.score >= 60 else ('mid' if m.score >= 30 else 'low') }}">
+      {{ m.score }}% match
+    </div>
+    <div class="match-body">
+      <h3><a href="{{ url_for('job_detail', job_id=m.job['id']) }}">{{ m.job['title'] }}</a></h3>
+      <p class="job-meta">📍 {{ m.job['location'] }} &nbsp;|&nbsp; ₹{{ m.job['pay_rate']|int }} {{ m.job['pay_type'].replace('_',' ') }} &nbsp;|&nbsp; by {{ m.job['employer_name'] }}</p>
+      <p class="job-desc">{{ m.job['description'][:140] }}{% if m.job['description']|length > 140 %}...{% endif %}</p>
+      <div class="tag-row">
+        {% for s in m.skills %}<span class="tag">{{ s }}</span>{% endfor %}
+      </div>
+      <button class="btn btn-primary apply-btn" data-job-id="{{ m.job['id'] }}">Apply Now</button>
+    </div>
+  </div>
+  {% else %}
+  <p>No open jobs right now. Check back soon, or <a href="{{ url_for('worker_profile') }}">add more skills</a> to widen your matches.</p>
+  {% endfor %}
+</div>
+
+<h2>My Applications</h2>
+<table class="data-table">
+  <thead><tr><th>Job</th><th>Location</th><th>Pay</th><th>Status</th><th>Applied</th></tr></thead>
+  <tbody>
+    {% for a in my_apps %}
+    <tr>
+      <td><a href="{{ url_for('job_detail', job_id=a['job_id']) }}">{{ a['title'] }}</a></td>
+      <td>{{ a['location'] }}</td>
+      <td>₹{{ a['pay_rate']|int }} {{ a['pay_type'].replace('_',' ') }}</td>
+      <td><span class="status-pill status-{{ a['status'] }}" id="status-label-app-{{ a['id'] }}">{{ a['status'] }}</span></td>
+      <td>{{ a['applied_at'] }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">You haven't applied to any jobs yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.querySelectorAll('.apply-btn').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const jobId = btn.dataset.jobId;
+    btn.disabled = true;
+    btn.textContent = 'Applying...';
+    try {
+      const res = await fetch(`/api/apply/${jobId}`, { method: 'POST' });
+      const data = await res.json();
+      if (data.ok) {
+        btn.textContent = 'Applied ✓';
+        btn.classList.add('btn-success');
+      } else {
+        btn.textContent = 'Apply Now';
+        btn.disabled = false;
+        alert(data.message);
+      }
+    } catch (e) {
+      btn.textContent = 'Apply Now';
+      btn.disabled = false;
+      alert('Something went wrong. Try again.');
+    }
+  });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="form-card form-card-narrow">
+  <div class="form-logo"><img src="{{ url_for('static', filename='img/logo.svg') }}" alt="SkillMatch"></div>
+  <h1>Welcome back</h1>
+  <form method="POST">
+    <div class="form-field">
+      <label>Username</label>
+      <input type="text" name="username" required autofocus>
+    </div>
+    <div class="form-field">
+      <label>Password</label>
+      <input type="password" name="password" required>
+    </div>
+    <button type="submit" class="btn btn-primary btn-block">Login</button>
+  </form>
+  <p class="form-footer">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+</div>
+{% endblock %}

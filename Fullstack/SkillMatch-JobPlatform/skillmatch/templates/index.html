@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" class="hero-logo">
+  <h1>Find local work that matches your skills.</h1>
+  <p>SkillMatch connects blue collar workers &mdash; electricians, plumbers, drivers, cooks, painters and more &mdash;
+     with employers nearby, ranked by real skill and location match.</p>
+  {% if not current_user %}
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ url_for('register') }}">Get Started</a>
+    <a class="btn btn-outline" href="{{ url_for('browse_jobs') }}">Browse Jobs</a>
+  </div>
+  {% endif %}
+</section>
+
+<section class="stats-row">
+  <div class="stat-card"><span class="stat-num">{{ stats.workers }}</span><span class="stat-label">Registered Workers</span></div>
+  <div class="stat-card"><span class="stat-num">{{ stats.employers }}</span><span class="stat-label">Employers</span></div>
+  <div class="stat-card"><span class="stat-num">{{ stats.open_jobs }}</span><span class="stat-label">Open Jobs</span></div>
+</section>
+
+<section>
+  <h2>Recent job openings</h2>
+  <div class="job-grid">
+    {% for job in recent_jobs %}
+    <a class="job-card" href="{{ url_for('job_detail', job_id=job['id']) }}">
+      <h3>{{ job['title'] }}</h3>
+      <p class="job-meta">📍 {{ job['location'] }} &nbsp;|&nbsp; ₹{{ job['pay_rate']|int }} {{ job['pay_type'].replace('_',' ') }}</p>
+      <p class="job-employer">by {{ job['employer_name'] }}</p>
+    </a>
+    {% else %}
+    <p>No jobs posted yet. Be the first employer to post one!</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="how-it-works">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><span class="step-num">1</span><h4>Create a profile</h4><p>Workers list their skills & location. Employers describe their business.</p></div>
+    <div class="step"><span class="step-num">2</span><h4>Get matched</h4><p>Our matching engine scores jobs and workers by skill overlap and locality.</p></div>
+    <div class="step"><span class="step-num">3</span><h4>Apply & hire</h4><p>Workers apply in one click; employers review ranked applicants instantly.</p></div>
+  </div>
+</section>
+{% endblock %}

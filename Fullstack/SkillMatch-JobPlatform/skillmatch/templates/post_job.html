@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Post a Job{% endblock %}
+{% block content %}
+<div class="form-card">
+  <h1>Post a New Job</h1>
+  <form method="POST">
+    <div class="form-grid">
+      <div class="form-field form-field-wide">
+        <label>Job Title *</label>
+        <input type="text" name="title" value="{{ form.get('title','') }}" required placeholder="e.g. Experienced Electrician needed">
+      </div>
+      <div class="form-field form-field-wide">
+        <label>Description *</label>
+        <textarea name="description" rows="4" required placeholder="Describe the work, timing, and requirements">{{ form.get('description','') }}</textarea>
+      </div>
+      <div class="form-field">
+        <label>Location</label>
+        <input type="text" name="location" value="{{ form.get('location','') }}" placeholder="Defaults to your profile location">
+      </div>
+      <div class="form-field">
+        <label>Pay Rate (₹) *</label>
+        <input type="number" step="0.01" name="pay_rate" value="{{ form.get('pay_rate','') }}" required>
+      </div>
+      <div class="form-field">
+        <label>Pay Type *</label>
+        <select name="pay_type" required>
+          <option value="per_day" {% if form.get('pay_type') == 'per_day' %}selected{% endif %}>Per Day</option>
+          <option value="per_hour" {% if form.get('pay_type') == 'per_hour' %}selected{% endif %}>Per Hour</option>
+          <option value="per_job" {% if form.get('pay_type') == 'per_job' %}selected{% endif %}>Per Job</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="skills-block">
+      <label>Required Skills *</label>
+      <div class="skills-grid">
+        {% for skill in all_skills %}
+        <label class="skill-checkbox">
+          <input type="checkbox" name="skills" value="{{ skill['id'] }}">
+          {{ skill['name'] }}
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block">Post Job & See Matched Workers</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Browse Jobs{% endblock %}
+{% block content %}
+<h1>Browse Jobs</h1>
+<p class="subtle">🔴 Live &mdash; new jobs appear here automatically, no refresh needed.</p>
+
+<div class="search-bar">
+  <input type="text" id="searchQ" placeholder="Search title or description...">
+  <input type="text" id="searchLocation" placeholder="Location...">
+  <select id="searchSkill">
+    <option value="">All Skills</option>
+    {% for skill in all_skills %}
+    <option value="{{ skill['id'] }}">{{ skill['name'] }}</option>
+    {% endfor %}
+  </select>
+</div>
+
+<div id="jobResults" class="job-grid">
+  <p>Loading jobs...</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const qInput = document.getElementById('searchQ');
+const locInput = document.getElementById('searchLocation');
+const skillSelect = document.getElementById('searchSkill');
+const resultsDiv = document.getElementById('jobResults');
+let debounceTimer;
+
+function renderJobs(jobs) {
+  if (jobs.length === 0) {
+    resultsDiv.innerHTML = '<p>No jobs match your search.</p>';
+    return;
+  }
+  resultsDiv.innerHTML = jobs.map(j => `
+    <a class="job-card" href="/job/${j.id}">
+      <h3>${escapeHtml(j.title)}</h3>
+      <p class="job-meta">📍 ${escapeHtml(j.location)} &nbsp;|&nbsp; ₹${Math.round(j.pay_rate)} ${j.pay_type.replace('_',' ')}</p>
+      <p class="job-employer">by ${escapeHtml(j.employer_name)}</p>
+      <div class="tag-row">${j.skills.map(s => `<span class="tag">${escapeHtml(s)}</span>`).join('')}</div>
+    </a>
+  `).join('');
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+async function fetchJobs() {
+  const params = new URLSearchParams({
+    q: qInput.value, location: locInput.value, skill_id: skillSelect.value
+  });
+  const res = await fetch('/api/jobs/search?' + params.toString());
+  const jobs = await res.json();
+  renderJobs(jobs);
+}
+
+[qInput, locInput].forEach(el => el.addEventListener('input', () => {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(fetchJobs, 250);
+}));
+skillSelect.addEventListener('change', fetchJobs);
+
+fetchJobs();
+</script>
+{% endblock %}

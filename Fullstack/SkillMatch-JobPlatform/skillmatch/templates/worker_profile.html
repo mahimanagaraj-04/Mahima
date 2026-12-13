@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<div class="form-card">
+  <h1>My Profile</h1>
+  <form method="POST">
+    <div class="form-grid">
+      <div class="form-field">
+        <label>Full Name *</label>
+        <input type="text" name="full_name" value="{{ worker['full_name'] }}" required>
+      </div>
+      <div class="form-field">
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ worker['phone'] or '' }}">
+      </div>
+      <div class="form-field">
+        <label>Location *</label>
+        <input type="text" name="location" value="{{ worker['location'] }}" required>
+      </div>
+      <div class="form-field form-field-wide">
+        <label>Short Bio</label>
+        <textarea name="bio" rows="2">{{ worker['bio'] or '' }}</textarea>
+      </div>
+    </div>
+
+    <div class="skills-block">
+      <label>Your Skills</label>
+      <div class="skills-grid">
+        {% for skill in all_skills %}
+        <div class="skill-pick">
+          <label class="skill-checkbox">
+            <input type="checkbox" name="skills" value="{{ skill['id'] }}"
+                   {% if skill['id'] in my_skills %}checked{% endif %}
+                   onchange="toggleExpInput({{ skill['id'] }})">
+            {{ skill['name'] }}
+          </label>
+          <input type="number" min="0" max="50" placeholder="yrs" class="exp-input" id="exp_{{ skill['id'] }}"
+                 name="exp_{{ skill['id'] }}"
+                 value="{{ my_skills.get(skill['id'], '') }}"
+                 style="display:{{ 'inline-block' if skill['id'] in my_skills else 'none' }};">
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block">Save Profile</button>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function toggleExpInput(id){
+  const input = document.getElementById('exp_' + id);
+  input.style.display = input.style.display === 'none' ? 'inline-block' : 'none';
+  if (input.style.display === 'none') input.value = '';
+}
+</script>
+{% endblock %}

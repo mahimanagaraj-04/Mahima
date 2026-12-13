@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ job['title'] }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('browse_jobs') }}" class="back-link">&larr; Back to jobs</a>
+<div class="job-detail-card">
+  <h1>{{ job['title'] }}</h1>
+  <p class="job-meta">📍 {{ job['location'] }} &nbsp;|&nbsp; ₹{{ job['pay_rate']|int }} {{ job['pay_type'].replace('_',' ') }} &nbsp;|&nbsp; posted by {{ job['employer_name'] }}</p>
+
+  {% if score is not none %}
+  <div class="match-score-badge score-{{ 'high' if score >= 60 else ('mid' if score >= 30 else 'low') }}">
+    {{ score }}% match with your profile
+  </div>
+  {% endif %}
+
+  <div class="tag-row">{% for s in skills %}<span class="tag">{{ s }}</span>{% endfor %}</div>
+
+  <h3>Description</h3>
+  <p class="job-desc-full">{{ job['description'] }}</p>
+
+  {% if job['status'] == 'closed' %}
+    <p class="status-pill status-closed">This job is closed.</p>
+  {% elif current_user and current_user['role'] == 'worker' %}
+    {% if already_applied %}
+      <p class="status-pill status-{{ already_applied['status'] }}">You already applied &mdash; status: {{ already_applied['status'] }}</p>
+    {% else %}
+      <button class="btn btn-primary" id="applyBtn" data-job-id="{{ job['id'] }}">Apply Now</button>
+    {% endif %}
+  {% elif not current_user %}
+    <p><a href="{{ url_for('login') }}">Login as a worker</a> to apply for this job.</p>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const btn = document.getElementById('applyBtn');
+if (btn) {
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    btn.textContent = 'Applying...';
+    try {
+      const res = await fetch(`/api/apply/${btn.dataset.jobId}`, { method: 'POST' });
+      const data = await res.json();
+      if (data.ok) {
+        btn.textContent = 'Applied ✓';
+        btn.classList.add('btn-success');
+      } else {
+        btn.disabled = false;
+        btn.textContent = 'Apply Now';
+        alert(data.message);
+      }
+    } catch (e) {
+      btn.disabled = false;
+      btn.textContent = 'Apply Now';
+      alert('Something went wrong.');
+    }
+  });
+}
+</script>
+{% endblock %}

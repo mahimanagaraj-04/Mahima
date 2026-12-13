@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Matches for {{ job['title'] }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('employer_dashboard') }}" class="back-link">&larr; Back to dashboard</a>
+<h1>{{ job['title'] }}</h1>
+<p class="job-meta">📍 {{ job['location'] }} &nbsp;|&nbsp; ₹{{ job['pay_rate']|int }} {{ job['pay_type'].replace('_',' ') }}</p>
+<div class="tag-row">{% for s in job_skills %}<span class="tag">{{ s }}</span>{% endfor %}</div>
+
+<h2>Matched Workers (ranked by fit)</h2>
+<div class="match-list">
+  {% for m in matched_workers %}
+  <div class="match-card" id="worker-card-{{ m.worker['id'] }}">
+    <div class="match-score-badge score-{{ 'high' if m.score >= 60 else ('mid' if m.score >= 30 else 'low') }}">
+      {{ m.score }}% fit
+    </div>
+    <div class="match-body">
+      <h3>{{ m.worker['full_name'] }}</h3>
+      <p class="job-meta">📍 {{ m.worker['location'] }} {% if m.worker['phone'] %}&nbsp;|&nbsp; 📞 {{ m.worker['phone'] }}{% endif %}</p>
+      {% if m.worker['bio'] %}<p class="job-desc">{{ m.worker['bio'] }}</p>{% endif %}
+      <div class="tag-row">{% for s in m.skills %}<span class="tag">{{ s }}</span>{% endfor %}</div>
+
+      {% if m.applied %}
+        <div class="app-actions">
+          <span class="status-pill status-{{ m.applied }}" id="status-label-{{ m.worker['id'] }}">{{ m.applied }}</span>
+          {% if m.applied == 'pending' %}
+          <button class="btn btn-sm btn-primary" onclick="setStatus({{ m.application_id }}, {{ m.worker['id'] }}, 'accepted')">Accept</button>
+          <button class="btn btn-sm btn-danger-outline" onclick="setStatus({{ m.application_id }}, {{ m.worker['id'] }}, 'rejected')">Reject</button>
+          {% endif %}
+        </div>
+      {% else %}
+        <span class="status-pill">not applied yet</span>
+      {% endif %}
+    </div>
+  </div>
+  {% else %}
+  <p>No matching workers found yet for the required skills. Try broadening the required skills list.</p>
+  {% endfor %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function setStatus(appId, workerId, status) {
+  const res = await fetch(`/api/application/${appId}/status`, {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({status})
+  });
+  const data = await res.json();
+  if (data.ok) {
+    const label = document.getElementById('status-label-' + workerId);
+    label.textContent = status;
+    label.className = 'status-pill status-' + status;
+    document.querySelectorAll(`#worker-card-${workerId} .app-actions .btn`).forEach(b => b.remove());
+  } else {
+    alert(data.message);
+  }
+}
+</script>
+{% endblock %}
