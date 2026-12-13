@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Data Analytics | Study Hub</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/responsive.css">
+        <link rel="stylesheet" href="css/animations.css">
+    </head>
+    <body>
+        <nav class="navbar" id="navbar">
+            <div class="container nav-inner">
+                <a class="logo" href="index.html">
+                    <span class="logo-mark">S</span>Study Hub</a>
+                        <div class="nav-links" id="navLinks">
+                            <a class="" href="index.html">Home</a>
+                            <a class="active" href="courses.html">Courses</a>
+                            <a class="" href="html-course.html">Learn</a>
+                            <a class="" href="practice.html">Practice</a>
+                            <a class="" href="quiz.html">Quiz</a>
+                            <a class="" href="analytics.html">Analytics</a>
+                            <a class="" href="certificate.html">Certificates</a>
+                            <a class="" href="about.html">About</a>
+                            <a class="" href="contact.html">Contact</a>
+                        </div>
+                        <div class="nav-actions">
+                            <button class="icon-btn" id="themeBtn" title="Dark mode">🌙</button>
+                            <button class="icon-btn profile-btn" onclick="location.href='dashboard.html'">👤</button>
+                            <button class="menu-btn" id="menuBtn">☰</button>
+                        </div>
+                    </div>
+                </nav>
+                <section class="page-hero">
+                    <div class="container">
+                        <span class="eyebrow">📊 Career Focused</span>
+                        <h1>Data Analytics</h1>
+                        <p class="muted">A structured, hands-on course designed to help you build confident, practical skills.</p>
+                    </div>
+                </section>
+                <section class="section">
+                    <div class="container course-detail">
+                        <main>
+                            <div class="card">
+                                <h2>Course Overview</h2>
+                                <p class="muted" style="margin:12px 0 20px">Learn core concepts, practice through examples, complete assessments, and track your progress in Study Hub.</p>
+                                <div class="grid-3">
+                                    <div>
+                                        <span class="muted">Level</span>
+                                        <strong style="display:block">Career Focused</strong>
+                                    </div>
+                                    <div>
+                                        <span class="muted">Lessons</span>
+                                        <strong style="display:block">14/30</strong>
+                                    </div>
+                                    <div>
+                                        <span class="muted">Progress</span>
+                                        <strong style="display:block">45%</strong>
+                                    </div>
+                                </div>
+                                <div class="progress-row" style="margin-top:25px">
+                                    <div class="progress-label">
+                                        <span>Course Progress</span>
+                                        <span>45%</span>
+                                    </div>
+                                    <div class="progress">
+                                        <span style="width:45%">
+                                        </span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary" data-enroll="Data Analytics" style="margin-top:10px">Enroll Now →</button>
+                            </div>
+                            <div class="card" style="margin-top:20px">
+                                <h2>Try It Yourself 💻</h2>
+                                <p class="muted" style="margin:8px 0 15px">Edit the starter code and run it instantly in your browser.</p>
+                                <div class="editor">
+                                    <textarea id="codeEditor">
+                                    </textarea>
+                                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+                                        <button class="btn btn-primary" id="runCode">▶ Run Code</button>
+                                        <button class="btn btn-secondary" id="resetCode">Reset</button>
+                                        <button class="btn btn-secondary" id="clearCode">Clear</button>
+                                    </div>
+                                    <div class="output" id="codeOutput">
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
+                        <aside class="card lesson-sidebar">
+                            <h3>Course Content</h3>
+                            <div class="lesson-list">
+                                <button>1. Excel Basics</button>
+                                <button>2. SQL for Analytics</button>
+                                <button>3. Python for Data Analytics</button>
+                                <button>4. Pandas</button>
+                                <button>5. NumPy</button>
+                                <button>6. Data Cleaning</button>
+                                <button>7. Data Visualization</button>
+                                <button>8. Power BI Basics</button>
+                                <button>9. Dashboard Creation</button>
+                                <button>10. Data Analysis Projects</button>
+                                <button>🧠 Quiz</button>
+                                <button>🏆 Certificate</button>
+                            </div>
+                        </aside>
+                    </div>
+                </section>
+                <div class="modal" id="registerModal">
+                    <div class="modal-box">
+                        <h2>Course Registration</h2>
+                        <p class="muted">Join Study Hub and start your learning journey.</p>
+                        <form id="registerForm" class="form-grid">
+                            <input class="form-input" name="fullName" placeholder="Full Name" required>
+                            <input class="form-input" type="email" name="email" placeholder="Email" required>
+                            <input class="form-input" name="phone" placeholder="Phone Number" pattern="[0-9+ ]{10,}" required>
+                            <input class="form-input" name="college" placeholder="College Name" required>
+                            <select class="form-select" name="courseSelection" id="courseSelect" required>
+                                <option value="">Select Course</option>
+                                <option>Data Analytics</option>
+                                <option>Data Analytics</option>
+                                <option>Full Stack Django</option>
+                            </select>
+                            <select class="form-select" name="mode" required>
+                                <option value="">Preferred Learning Mode</option>
+                                <option>Self-paced</option>
+                                <option>Instructor-led</option>
+                            </select>
+                            <div style="display:flex;gap:10px">
+                                <button class="btn btn-primary">Register Now</button>
+                                <button type="button" class="btn btn-secondary" id="cancelRegister">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <script src="js/editor.js">
+                </script>
+            </body>
+        </html>

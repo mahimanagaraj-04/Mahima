@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Dashboard | Study Hub</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/responsive.css">
+        <link rel="stylesheet" href="css/animations.css">
+    </head>
+    <body>
+        <nav class="navbar" id="navbar">
+            <div class="container nav-inner">
+                <a class="logo" href="index.html">
+                    <span class="logo-mark">S</span>Study Hub</a>
+                        <div class="nav-links" id="navLinks">
+                            <a class="" href="index.html">Home</a>
+                            <a class="" href="courses.html">Courses</a>
+                            <a class="" href="html-course.html">Learn</a>
+                            <a class="" href="practice.html">Practice</a>
+                            <a class="" href="quiz.html">Quiz</a>
+                            <a class="active" href="analytics.html">Analytics</a>
+                            <a class="" href="certificate.html">Certificates</a>
+                            <a class="" href="about.html">About</a>
+                            <a class="" href="contact.html">Contact</a>
+                        </div>
+                        <div class="nav-actions">
+                            <button class="icon-btn" id="themeBtn" title="Dark mode">🌙</button>
+                            <button class="icon-btn profile-btn" onclick="location.href='dashboard.html'">👤</button>
+                            <button class="menu-btn" id="menuBtn">☰</button>
+                        </div>
+                    </div>
+                </nav>
+                <section class="page-hero">
+                    <div class="container">
+                        <span class="eyebrow">👨‍🎓 Student Profile</span>
+                        <h1>Welcome back, Student! 👋</h1>
+                        <p class="muted">Your learning dashboard at a glance.</p>
+                    </div>
+                </section>
+                <section class="section">
+                    <div class="container">
+                        <div class="grid-4">
+                            <div class="card stat">
+                                <strong>4</strong>Enrolled Courses</div>
+                                    <div class="card stat">
+                                        <strong>2</strong>Completed Courses</div>
+                                            <div class="card stat">
+                                                <strong>84%</strong>Quiz Score</div>
+                                                    <div class="card stat">
+                                                        <strong>2</strong>Certificates Earned</div>
+                                                        </div>
+                                                        <div class="card" style="margin-top:20px">
+                                                            <h2>My Learning</h2>
+                                                            <div class="grid-3" style="margin-top:15px">
+                                                                <div>
+                                                                    <strong>HTML & CSS</strong>
+                                                                    <div class="progress">
+                                                                        <span style="width:80%">
+                                                                        </span>
+                                                                    </div>
+                                                                    <small class="muted">80%</small>
+                                                                </div>
+                                                                <div>
+                                                                    <strong>Data Analytics</strong>
+                                                                    <div class="progress">
+                                                                        <span style="width:55%">
+                                                                        </span>
+                                                                    </div>
+                                                                    <small class="muted">55%</small>
+                                                                </div>
+                                                                <div>
+                                                                    <strong>Full Stack Django</strong>
+                                                                    <div class="progress">
+                                                                        <span style="width:30%">
+                                                                        </span>
+                                                                    </div>
+                                                                    <small class="muted">30%</small>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="card" style="margin-top:20px">
+                                                            <h2>Achievements 🏆</h2>
+                                                            <div class="badge-grid" style="margin-top:18px">
+                                                                <div class="badge">
+                                                                    <div class="badge-icon">🌟</div>First Course Completed</div>
+                                                                    <div class="badge">
+                                                                        <div class="badge-icon">💻</div>Coding Beginner</div>
+                                                                        <div class="badge">
+                                                                            <div class="badge-icon">🧠</div>Quiz Master</div>
+                                                                            <div class="badge">
+                                                                                <div class="badge-icon">📊</div>Data Explorer</div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </section>
+                                                                <footer>
+                                                                    <div class="container">
+                                                                        <div class="footer-grid">
+                                                                            <div>
+                                                                                <div class="logo" style="color:#fff">
+                                                                                    <span class="logo-mark">S</span>Study Hub</div>
+                                                                                        <p class="muted" style="margin-top:12px">Learn. Practice. Achieve.</p>
+                                                                                    </div>
+                                                                                    <div>
+                                                                                        <h3>Quick Links</h3>
+                                                                                        <a href="index.html">Home</a>
+                                                                                        <a href="courses.html">Courses</a>
+                                                                                        <a href="quiz.html">Quiz</a>
+                                                                                        <a href="analytics.html">Analytics</a>
+                                                                                        <a href="certificate.html">Certificates</a>
+                                                                                    </div>
+                                                                                    <div>
+                                                                                        <h3>Courses</h3>
+                                                                                        <a href="data-analytics.html">Data Analytics</a>
+                                                                                        <a href="django-course.html">Full Stack Django</a>
+                                                                                        <a href="javascript-course.html">JavaScript</a>
+                                                                                        <a href="python-course.html">Python</a>
+                                                                                    </div>
+                                                                                    <div>
+                                                                                        <h3>Support</h3>
+                                                                                        <a href="contact.html">Contact</a>
+                                                                                        <a href="about.html">About</a>
+                                                                                        <a href="contact.html">Help</a>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="copyright">© 2026 Study Hub. All Rights Reserved.</div>
+                                                                            </div>
+                                                                        </footer>
+                                                                        <div id="toast" class="toast">
+                                                                        </div>
+                                                                        <script src="js/main.js">
+                                                                        </script>
+                                                                    </body>
+                                                                </html>

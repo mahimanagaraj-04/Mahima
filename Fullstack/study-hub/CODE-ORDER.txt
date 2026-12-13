@@ -1,0 +1,38 @@
+STUDY HUB — CODE FILE ORDER
+============================
+
+HTML PAGES
+1. index.html
+2. courses.html
+3. html-course.html
+4. javascript-course.html
+5. python-course.html
+6. sql-course.html
+7. data-analytics.html
+8. django-course.html
+9. practice.html
+10. quiz.html
+11. certificate.html
+12. dashboard.html
+13. analytics.html
+14. about.html
+15. contact.html
+
+CSS
+16. css/style.css
+17. css/responsive.css
+18. css/animations.css
+
+JAVASCRIPT
+19. js/main.js
+20. js/quiz.js
+21. js/editor.js
+22. js/certificate.js
+23. js/dashboard.js
+24. js/analytics.js
+
+FORMATTING
+-----------
+All HTML/CSS/JS source files have been reformatted into readable,
+line-by-line source code with consistent indentation and UTF-8 encoding.
+The project remains vanilla HTML5/CSS3/JavaScript.

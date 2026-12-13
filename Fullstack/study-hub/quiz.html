@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Quiz | Study Hub</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/responsive.css">
+        <link rel="stylesheet" href="css/animations.css">
+    </head>
+    <body>
+        <nav class="navbar" id="navbar">
+            <div class="container nav-inner">
+                <a class="logo" href="index.html">
+                    <span class="logo-mark">S</span>Study Hub</a>
+                        <div class="nav-links" id="navLinks">
+                            <a class="" href="index.html">Home</a>
+                            <a class="" href="courses.html">Courses</a>
+                            <a class="" href="html-course.html">Learn</a>
+                            <a class="" href="practice.html">Practice</a>
+                            <a class="active" href="quiz.html">Quiz</a>
+                            <a class="" href="analytics.html">Analytics</a>
+                            <a class="" href="certificate.html">Certificates</a>
+                            <a class="" href="about.html">About</a>
+                            <a class="" href="contact.html">Contact</a>
+                        </div>
+                        <div class="nav-actions">
+                            <button class="icon-btn" id="themeBtn" title="Dark mode">🌙</button>
+                            <button class="icon-btn profile-btn" onclick="location.href='dashboard.html'">👤</button>
+                            <button class="menu-btn" id="menuBtn">☰</button>
+                        </div>
+                    </div>
+                </nav>
+                <section class="page-hero">
+                    <div class="container">
+                        <span class="eyebrow">🧠 Assess your skills</span>
+                        <h1>Interactive Quiz</h1>
+                        <p class="muted">10 questions • Instant feedback • 70% passing score</p>
+                    </div>
+                </section>
+                <section class="section">
+                    <div class="container" style="max-width:800px">
+                        <div class="card" id="quizBox">
+                            <div style="display:flex;justify-content:space-between;gap:10px">
+                                <strong id="qNumber">Question 1 of 10</strong>
+                                <span class="pill">10 Questions</span>
+                            </div>
+                            <div class="progress" style="margin:16px 0 28px">
+                                <span id="quizProgress" style="width:10%">
+                                </span>
+                            </div>
+                            <h2 id="qText">
+                            </h2>
+                            <div id="options" class="form-grid" style="margin-top:22px">
+                            </div>
+                            <div style="display:flex;justify-content:space-between">
+                                <button class="btn btn-secondary" id="prevQ">← Previous</button>
+                                <button class="btn btn-primary" id="nextQ">Next →</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <script src="js/quiz.js">
+                </script>
+            </body>
+        </html>

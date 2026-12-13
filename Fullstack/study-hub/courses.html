@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Courses | Study Hub</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/responsive.css">
+        <link rel="stylesheet" href="css/animations.css">
+    </head>
+    <body>
+        <nav class="navbar" id="navbar">
+            <div class="container nav-inner">
+                <a class="logo" href="index.html">
+                    <span class="logo-mark">S</span>Study Hub</a>
+                        <div class="nav-links" id="navLinks">
+                            <a class="" href="index.html">Home</a>
+                            <a class="active" href="courses.html">Courses</a>
+                            <a class="" href="html-course.html">Learn</a>
+                            <a class="" href="practice.html">Practice</a>
+                            <a class="" href="quiz.html">Quiz</a>
+                            <a class="" href="analytics.html">Analytics</a>
+                            <a class="" href="certificate.html">Certificates</a>
+                            <a class="" href="about.html">About</a>
+                            <a class="" href="contact.html">Contact</a>
+                        </div>
+                        <div class="nav-actions">
+                            <button class="icon-btn" id="themeBtn" title="Dark mode">🌙</button>
+                            <button class="icon-btn profile-btn" onclick="location.href='dashboard.html'">👤</button>
+                            <button class="menu-btn" id="menuBtn">☰</button>
+                        </div>
+                    </div>
+                </nav>
+                <section class="page-hero">
+                    <div class="container">
+                        <span class="eyebrow">Learning Library</span>
+                        <h1>Explore Our Courses</h1>
+                        <p class="muted">Build practical technical skills from fundamentals to career-focused paths.</p>
+                    </div>
+                </section>
+                <section class="section">
+                    <div class="container">
+                        <div class="course-toolbar">
+                            <div class="search-wrap">
+                                <input id="courseSearch" class="search-input" placeholder="Search courses...">
+                            </div>
+                            <div class="filters">
+                                <button class="filter active" data-filter="All">All</button>
+                                <button class="filter" data-filter="Programming">Programming</button>
+                                <button class="filter" data-filter="Data">Data</button>
+                                <button class="filter" data-filter="Web Development">Web Development</button>
+                                <button class="filter" data-filter="Database">Database</button>
+                            </div>
+                        </div>
+                        <div id="courseGrid" class="grid-3">
+                        </div>
+                    </div>
+                </section>
+                <footer>
+                    <div class="container">
+                        <div class="footer-grid">
+                            <div>
+                                <div class="logo" style="color:#fff">
+                                    <span class="logo-mark">S</span>Study Hub</div>
+                                        <p class="muted" style="margin-top:12px">Learn. Practice. Achieve.</p>
+                                    </div>
+                                    <div>
+                                        <h3>Quick Links</h3>
+                                        <a href="index.html">Home</a>
+                                        <a href="courses.html">Courses</a>
+                                        <a href="quiz.html">Quiz</a>
+                                        <a href="analytics.html">Analytics</a>
+                                        <a href="certificate.html">Certificates</a>
+                                    </div>
+                                    <div>
+                                        <h3>Courses</h3>
+                                        <a href="data-analytics.html">Data Analytics</a>
+                                        <a href="django-course.html">Full Stack Django</a>
+                                        <a href="javascript-course.html">JavaScript</a>
+                                        <a href="python-course.html">Python</a>
+                                    </div>
+                                    <div>
+                                        <h3>Support</h3>
+                                        <a href="contact.html">Contact</a>
+                                        <a href="about.html">About</a>
+                                        <a href="contact.html">Help</a>
+                                    </div>
+                                </div>
+                                <div class="copyright">© 2026 Study Hub. All Rights Reserved.</div>
+                            </div>
+                        </footer>
+                        <div id="toast" class="toast">
+                        </div>
+                        <script src="js/main.js">
+                        </script>
+                    </body>
+                </html>

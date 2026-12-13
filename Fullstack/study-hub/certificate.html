@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Certificate | Study Hub</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/responsive.css">
+        <link rel="stylesheet" href="css/animations.css">
+    </head>
+    <body>
+        <nav class="navbar" id="navbar">
+            <div class="container nav-inner">
+                <a class="logo" href="index.html">
+                    <span class="logo-mark">S</span>Study Hub</a>
+                        <div class="nav-links" id="navLinks">
+                            <a class="" href="index.html">Home</a>
+                            <a class="" href="courses.html">Courses</a>
+                            <a class="" href="html-course.html">Learn</a>
+                            <a class="" href="practice.html">Practice</a>
+                            <a class="" href="quiz.html">Quiz</a>
+                            <a class="" href="analytics.html">Analytics</a>
+                            <a class="active" href="certificate.html">Certificates</a>
+                            <a class="" href="about.html">About</a>
+                            <a class="" href="contact.html">Contact</a>
+                        </div>
+                        <div class="nav-actions">
+                            <button class="icon-btn" id="themeBtn" title="Dark mode">🌙</button>
+                            <button class="icon-btn profile-btn" onclick="location.href='dashboard.html'">👤</button>
+                            <button class="menu-btn" id="menuBtn">☰</button>
+                        </div>
+                    </div>
+                </nav>
+                <section class="page-hero print-hide">
+                    <div class="container">
+                        <span class="eyebrow">🏆 Achievement</span>
+                        <h1>Certificate of Completion</h1>
+                        <p class="muted">Complete a course and pass the final assessment to earn your Study Hub certificate.</p>
+                    </div>
+                </section>
+                <section class="section">
+                    <div class="container">
+                        <div class="certificate" id="certificate">
+                            <div>
+                                <div style="font-weight:900;letter-spacing:.2em;color:#5b5bd6">STUDY HUB</div>
+                                <h1>Certificate of Completion</h1>
+                                <p>This certificate is proudly presented to</p>
+                                <div class="cert-name" id="studentName">Student Name</div>
+                                <p>For successfully completing</p>
+                                <h2 id="certificateCourse" style="margin:10px">Data Analytics</h2>
+                                <p>Learn. Practice. Achieve.</p>
+                                <div class="cert-meta">
+                                    <div>Completion Date<br>
+                                        <strong id="completionDate">
+                                        </strong>
+                                    </div>
+                                    <div>Certificate ID<br>
+                                        <strong id="certificateId">
+                                        </strong>
+                                    </div>
+                                    <div>Study Hub<br>
+                                        <strong>Platform Signature</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hero-actions print-hide" style="justify-content:center;margin-top:20px">
+                            <button class="btn btn-primary" id="downloadCert">Download Certificate</button>
+                            <button class="btn btn-secondary" id="printCert">Print Certificate</button>
+                        </div>
+                    </div>
+                </section>
+                <script src="js/certificate.js">
+                </script>
+            </body>
+        </html>

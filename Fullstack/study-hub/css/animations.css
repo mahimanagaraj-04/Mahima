@@ -1,0 +1,20 @@
+@keyframes float{
+    0%,100%{
+            transform:translateY(0)}
+        50%{
+                transform:translateY(-10px)}
+                }
+            .float-card{
+                    animation:float 4s ease-in-out infinite}
+                .fc2{
+                        animation-delay:.8s}
+                    .fc3{
+                            animation-delay:1.4s}
+                        .fc4{
+                                animation-delay:2s}
+                            @keyframes pulse{
+                                50%{
+                                        box-shadow:0 0 0 12px rgba(91,91,214,0)}
+                                        }
+                                    .hero-orb{
+                                            animation:pulse 3s infinite}

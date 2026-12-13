@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Practice | Study Hub</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/responsive.css">
+        <link rel="stylesheet" href="css/animations.css">
+    </head>
+    <body>
+        <nav class="navbar" id="navbar">
+            <div class="container nav-inner">
+                <a class="logo" href="index.html">
+                    <span class="logo-mark">S</span>Study Hub</a>
+                        <div class="nav-links" id="navLinks">
+                            <a class="" href="index.html">Home</a>
+                            <a class="" href="courses.html">Courses</a>
+                            <a class="" href="html-course.html">Learn</a>
+                            <a class="active" href="practice.html">Practice</a>
+                            <a class="" href="quiz.html">Quiz</a>
+                            <a class="" href="analytics.html">Analytics</a>
+                            <a class="" href="certificate.html">Certificates</a>
+                            <a class="" href="about.html">About</a>
+                            <a class="" href="contact.html">Contact</a>
+                        </div>
+                        <div class="nav-actions">
+                            <button class="icon-btn" id="themeBtn" title="Dark mode">🌙</button>
+                            <button class="icon-btn profile-btn" onclick="location.href='dashboard.html'">👤</button>
+                            <button class="menu-btn" id="menuBtn">☰</button>
+                        </div>
+                    </div>
+                </nav>
+                <section class="page-hero">
+                    <div class="container">
+                        <span class="eyebrow">💻 Hands-on</span>
+                        <h1>Try It Yourself</h1>
+                        <p class="muted">Experiment with HTML, CSS and JavaScript directly in your browser.</p>
+                    </div>
+                </section>
+                <section class="section">
+                    <div class="container">
+                        <div class="editor">
+                            <textarea id="codeEditor">
+                            </textarea>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+                                <button class="btn btn-primary" id="runCode">▶ Run Code</button>
+                                <button class="btn btn-secondary" id="resetCode">Reset</button>
+                                <button class="btn btn-secondary" id="clearCode">Clear Output</button>
+                            </div>
+                            <div class="output" id="codeOutput">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <script src="js/editor.js">
+                </script>
+            </body>
+        </html>
